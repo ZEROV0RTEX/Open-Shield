@@ -8,8 +8,25 @@
     </title>
   </head>
   <body>
-    <forms method="POST" action="register.jsp>
-      
-  
+    <h1>OPENSHIELD</h1>
+    <p>Your Digital Security Partner</p>
+<div class="container">
+    <h2>File Security Scanner</h2>
+    <p>Upload a file to begin a security check.</p>
+    <form method="POST" action="#">
+      <label>Upload Your File:</label>
+      <input type="file" id="file" required>
+  <br>
+       <button type="button" onclick="scanFile()">
+            Scan File
+        </button>
+    </form>
+
+    <h3 id="result"></h3>
+  </div>
+
+<footer>
+    <p>© 2026 OpenShield | Stay Safe Online</p>
+</footer>
   </body>
 </html>
