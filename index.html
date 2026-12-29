@@ -1,34 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenShield</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>OpenShield</h1>
+  <p>Adds a faint pixel pattern to your photo or video.</p>
 
-<!doctype html>
-<html>
-  <head>
-    <meta charset="UTF-8">
-    <title>
-      OPENSHIELD - CYBER SECURITY
-    </title>
-  </head>
-  <body>
-    <header>
-    <h1>OPENSHIELD</h1>
-    <p>Your Digital Security Partner</p>
-  </header>
-<div class="container">
-    <h2>File Security Scanner</h2>
-    <p>Upload a file to begin a security check.</p>
-    <form method="POST" action="#>
-      <label>Upload Your File:</label>
-      <input type="file" id="file" required>
-  <br>
-       <button type="button" onclick="scanFile()">
-            Scan File
-        </button>
-    </form>
+  <label class="drop">Choose an image or video
+    <input type="file" id="file" accept="image/*,video/*">
+  </label>
 
-    <h3 id="result"></h3>
+  <div class="row">
+    <label>Shield strength <input type="range" id="str" min="2" max="30" value="8"> <b id="val">8</b></label>
+    <button id="go" disabled>Apply shield</button>
+    <a class="dl" id="dl" hidden>Download</a>
   </div>
+  <p id="msg" role="status"></p>
 
-<footer>
-    <p>© 2026 OpenShield | Stay Safe Online</p>
-</footer>
-  </body>
+  <div class="views">
+    <figure><div id="before"></div><figcaption>Original</figcaption></figure>
+    <figure><div id="after"></div><figcaption>Shielded</figcaption></figure>
+  </div>
+  <section id="info" aria-live="polite">
+    <h2>File details</h2>
+    <ul>
+      <li>Name: <span id="fname">none</span></li>
+      <li>Type: <span id="ftype">none</span></li>
+      <li>Size: <span id="fsize">none</span></li>
+    </ul>
+  </section>
+
+  <section id="stamp">
+    <h2>Remove camera stamp</h2>
+    <p>Trims the "Shot on" strip from the bottom of your own phone photos.</p>
+    <div class="row">
+      <label>Trim height <input type="range" id="trim" min="3" max="20" value="10"> <b id="tval">10</b>%</label>
+      <button id="tbtn" disabled>Remove stamp</button>
+    </div>
+  </section>
+
+  <section id="upscale">
+    <h2>Upscale image</h2>
+    <p>Makes your picture larger.</p>
+    <div class="row">
+      <label>Scale
+        <select id="scale">
+          <option value="2">2x</option>
+          <option value="3">3x</option>
+          <option value="4">4x</option>
+        </select>
+      </label>
+      <button id="ubtn" disabled>Upscale</button>
+    </div>
+  </section>
+
+  <section id="mark">
+    <h2>Add your watermark</h2>
+    <p>Works on images, including shielded ones.</p>
+    <div class="row">
+      <label>Text <input type="text" id="wtext" maxlength="40" placeholder="Your name"></label>
+      <label>Position
+        <select id="wpos">
+          <option value="br">Bottom right</option>
+          <option value="bl">Bottom left</option>
+          <option value="tr">Top right</option>
+          <option value="tl">Top left</option>
+          <option value="center">Center</option>
+          <option value="tile">Repeat across image</option>
+        </select>
+      </label>
+    </div>
+    <div class="row">
+      <label>Size <input type="range" id="wsize" min="2" max="12" value="5"></label>
+      <label>Opacity <input type="range" id="wop" min="10" max="100" value="50"></label>
+      <label>Colour <input type="color" id="wcolor" value="#ffffff"></label>
+      <button id="wbtn" disabled>Add watermark</button>
+    </div>
+  </section>
+
+  <div class="row">
+    <button id="reset">Start over</button>
+  </div>
+</main>
+
+</body>
 </html>
