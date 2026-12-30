@@ -1,5 +1,5 @@
 import base64, io, os, random
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, request, send_from_directory
 from PIL import Image, UnidentifiedImageError
 from zv import cloak, forensics, hashing, watermark
 
