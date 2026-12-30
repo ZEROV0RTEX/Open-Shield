@@ -46,8 +46,8 @@ def protect():
     img = load(f) if f else None
     if img is None:
         return jsonify(error="Please upload a PNG, JPG or WEBP photo."), 400
-    original = io.BytesIO(); img.save(original, "PNG")
-    out, info = (img, {"cloak": "off"}) if request.form.get("cloak") == "off" else cloak.protect(img)
+    original = io.BytesIO(); img.save(original, "PNG")    
+    out, info = (img, {"cloak": "off"}) if request.form.get("cloak") == "off" else cloak.protect(img, eps=request.form.get("strength", 8, type=int) / 127.5)
     wm_id = random.getrandbits(31)
     out = watermark.embed(out, wm_id)
     buf = io.BytesIO(); out.save(buf, "PNG")
