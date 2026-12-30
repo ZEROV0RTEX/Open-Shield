@@ -83,3 +83,21 @@ $('wbtn').onclick = () => {
 };
 
 $('reset').onclick = () => location.reload();
+
+async function check(path) {
+  if (!file) return $('result').textContent = 'Choose a photo first.';
+  const data = new FormData();
+  data.append('photo', file);
+  $('result').textContent = 'Checking...';
+  try {
+    const res = await fetch(path, { method: 'POST', body: data });
+    const out = await res.json();
+    $('result').textContent = out.error || out.message ||
+      `Watermark found: ${out.watermark_found ? 'yes' : 'no'}. ` +
+      `Error level: ${out.ela_mean} average, ${out.ela_max} highest. ${out.note}`;
+  } catch {
+    $('result').textContent = 'Could not reach the server.';
+  }
+}
+$('vbtn').onclick = () => check('/api/verify');
+$('abtn').onclick = () => check('/api/analyze');
