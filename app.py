@@ -21,10 +21,11 @@ def load(file):
 
 @app.get("/")
 def index():
-    if os.path.exists(os.path.join(app.root_path, "templates", "index.html")):
-        return render_template("index.html")
-    return jsonify(name="OpenShield backend", endpoints=["/api/health", "/api/protect", "/api/verify", "/api/analyze"])
+    return send_from_directory(app.root_path, "index.html")
 
+@app.get("/<any('sample3.css', 'script.js'):name>")
+def asset(name):
+    return send_from_directory(app.root_path, name)
 @app.get("/api/health")
 def health():
     return jsonify(status="ok", cloak_available=cloak.available())
