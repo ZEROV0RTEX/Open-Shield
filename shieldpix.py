@@ -180,8 +180,7 @@ def logout():
 def status():
     return jsonify(setup_required=not bool(setting("password_hash")), logged_in=bool(session.get("logged_in")))
 
-@app.post("/api/protect")
-@login_required
+@bp.post("/protect")
 def protect():
     if "file" not in request.files: return jsonify(error="Choose a file."), 400
     f = request.files["file"]
