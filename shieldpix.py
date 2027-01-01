@@ -139,46 +139,6 @@ def image_screening(raw, ext):
     except Exception:
         return {"available": False, "note": "Could not inspect image metadata."}
 
-def login_required(fn):
-    @wraps(fn)
-    def wrapper(*a, **kw):
-        if not session.get("logged_in"): return jsonify(error="Please sign in first."), 401
-        return fn(*a, **kw)
-    return wrapper
-
-@app.get("/")
-def home():
-    if not setting("password_hash"): return render_template("setup.html")
-    if not session.get("logged_in"): return render_template("login.html")
-    return render_template("index.html")
-
-@app.post("/api/setup")
-def setup():
-    if setting("password_hash"): return jsonify(error="Setup is already complete."), 409
-    password = request.json.get("password", "")
-    if len(password) < 10: return jsonify(error="Use at least 10 characters."), 400
-    with connect() as c: c.execute("INSERT INTO settings(k,v) VALUES('password_hash',?)",
-                                    (generate_password_hash(password),))
-    session["logged_in"] = True
-    return jsonify(ok=True)
-
-@app.post("/api/login")
-def login():
-    pw = request.json.get("password", "")
-    stored = setting("password_hash")
-    if stored and check_password_hash(stored, pw):
-        session.clear(); session["logged_in"] = True
-        return jsonify(ok=True)
-    return jsonify(error="Incorrect password."), 401
-
-@app.post("/api/logout")
-def logout():
-    session.clear()
-    return jsonify(ok=True)
-
-@app.get("/api/status")
-def status():
-    return jsonify(setup_required=not bool(setting("password_hash")), logged_in=bool(session.get("logged_in")))
 
 @bp.post("/protect")
 def protect():
