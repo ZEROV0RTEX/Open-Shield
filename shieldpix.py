@@ -218,8 +218,7 @@ def protect():
                    protected_sha256=ph, signature=base64.b64encode(signature).decode(),
                    watermark=watermark, message="File protected and encrypted in local vault.")
 
-@app.post("/api/verify")
-@login_required
+@bp.post("/verify")
 def verify():
     token = (request.form.get("token") or "").strip()
     if "file" not in request.files: return jsonify(error="Choose a file to verify."), 400
