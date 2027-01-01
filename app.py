@@ -6,6 +6,11 @@ from zv import cloak, forensics, hashing, watermark
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024
 MAX_SIDE = 2048
+app.register_blueprint(vault_bp)
+
+@app.errorhandler(413)
+def too_large(_):
+    return jsonify(error="File is too large. Maximum is 15 MB."), 413
 
 def load(file):
     try:
