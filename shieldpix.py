@@ -248,8 +248,7 @@ def verify():
        protected_match=protected_match, uploaded_sha256=candidate_hash,
        original_sha256=asset["original_hash"], protected_sha256=asset["protected_hash"])
 
-@app.get("/api/download/<token>/<kind>")
-@login_required
+@bp.get("/download/<token>/<kind>")
 def download(token, kind):
     if kind not in {"original", "protected"}: return jsonify(error="Invalid download type."), 400
     with connect() as c: a = c.execute("SELECT * FROM assets WHERE token=?", (token,)).fetchone()
