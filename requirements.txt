@@ -4,3 +4,4 @@ numpy
 # Optional, for the AI cloak (large download, GPU recommended):
 # torch
 # diffusers
+cryptography
