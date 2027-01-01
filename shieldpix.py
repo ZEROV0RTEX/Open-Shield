@@ -3,8 +3,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 from functools import wraps
 
-from flask import Flask, render_template, request, jsonify, send_file, session, redirect, url_for
-from werkzeug.security import generate_password_hash, check_password_hash
+from flask import Blueprint, request, jsonify, send_file
 from werkzeug.utils import secure_filename
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
