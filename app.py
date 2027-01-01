@@ -2,6 +2,7 @@ import base64, io, os, random
 from flask import Flask, jsonify, request, send_from_directory
 from PIL import Image, UnidentifiedImageError
 from zv import cloak, forensics, hashing, watermark
+from shieldpix import bp as vault_bp
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024
