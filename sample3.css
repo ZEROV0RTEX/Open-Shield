@@ -657,5 +657,11 @@ figcaption {
     transition-duration: 0.01ms !important;
   }
 }
-
+#vault h2 { margin-top: 18px; }
+#vault input[type="file"] { max-width: 100%; color: var(--muted); }
+.result { margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; overflow-wrap: anywhere; font-size: 0.85rem; }
+.result.bad { border-color: var(--pink); }
+.result a { color: var(--accent); }
+.auditrow { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.auditrow small { display: block; color: var(--muted); }
  
