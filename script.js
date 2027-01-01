@@ -101,12 +101,5 @@ async function check(path) {
 if ($('vbtn')) $('vbtn').onclick = () => check('/api/verify');
 if ($('abtn')) $('abtn').onclick = () => check('/api/analyze');
 
-// Report
-if ($('rbtn')) $('rbtn').onclick = () => {
-  const url = $('rurl').value.trim();
-  $('rtext').value = url
-    ? `My photo has been altered or used without my permission.\nLink: ${url}\nPlease remove it and preserve related records.\n\nName:\nContact:`
-    : 'Paste the link to the fake first.';
-};
 
 $('reset').onclick = () => location.reload();
