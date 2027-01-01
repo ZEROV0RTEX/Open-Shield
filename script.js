@@ -40,7 +40,7 @@ $('trim').oninput = () => $('tval').textContent = $('trim').value;
 // Apply shield
 $('go').onclick = async () => {
   const data = new FormData();
-  data.append('photo', file); data.append('strength', $('str').value);
+    data.append('photo', file);
   enable(false); say('Applying shield...');
   try {
     const res = await fetch('/api/protect', { method: 'POST', body: data });
