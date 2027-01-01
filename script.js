@@ -37,22 +37,6 @@ $('file').onchange = async () => {
 
 $('trim').oninput = () => $('tval').textContent = $('trim').value;
 
-// Apply shield
-$('go').onclick = async () => {
-  const data = new FormData();
-    data.append('photo', file);
-  enable(false); say('Applying shield...');
-  try {
-    const res = await fetch('/api/protect', { method: 'POST', body: data });
-    const out = await res.json();
-    if (!res.ok) throw new Error(out.error);
-    show(copy(await load(out.image)), out.image);
-    say(out.cloak === 'on' ? 'Shield applied: AI cloak and watermark.'
-      : 'Hidden watermark added. AI cloak is not installed.');
-  } catch (e) { say(e.message || 'Could not reach the server.'); }
-  enable(true);
-};
-
 // Remove stamp
 $('tbtn').onclick = () => {
   const h = Math.round(canvas.height * (1 - $('trim').value / 100));
@@ -99,6 +83,40 @@ async function check(path) {
   } catch { $('result').textContent = 'Could not reach the server.'; }
 }
 if ($('vbtn')) $('vbtn').onclick = () => check('/api/verify');
+
+// Change file size
+$('cbtn').onclick = async () => {
+  const target = Math.round($('targetkb').value * $('unit').value);
+  if (!(target >= 1024 && target <= 2147483648)) return say('Enter a size from 1 KB to 2 GB.');
+  say('Working...');
+  const jpg = (s, q) => {
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(canvas.width * s));
+    c.height = Math.max(1, Math.round(canvas.height * s));
+    const x = c.getContext('2d');
+    x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+    x.drawImage(canvas, 0, 0, c.width, c.height);
+    return new Promise(ok => c.toBlob(ok, 'image/jpeg', q));
+  };
+  let blob = await jpg(1, 0.95);
+  for (let s = 1; blob.size > target && s > 0.05; s *= 0.8) {
+    let lo = 0.3, hi = 0.95, best = await jpg(s, lo);
+    if (best.size > target) continue;
+    for (let i = 0; i < 6; i++) {
+      const mid = (lo + hi) / 2, b = await jpg(s, mid);
+      if (b.size <= target) { best = b; lo = mid; } else hi = mid;
+    }
+    blob = best;
+  }
+  if (blob.size > target) return say('Could not get that small. Try a larger number.');
+  if (blob.size < target) {
+    const extra = target - blob.size, mb = new Uint8Array(1048576);
+    blob = new Blob([blob, ...Array(Math.floor(extra / mb.length)).fill(mb),
+      mb.subarray(0, extra % mb.length)], { type: 'image/jpeg' });
+  }
+  show(canvas, URL.createObjectURL(blob)); $('dl').download = 'resized.jpg';
+  say(`New size: ${(blob.size / $('unit').value).toFixed(2)} ${$('unit').selectedOptions[0].text}.`);
+};
 if ($('abtn')) $('abtn').onclick = () => check('/api/analyze');
 
 
