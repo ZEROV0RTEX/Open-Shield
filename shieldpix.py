@@ -209,7 +209,7 @@ def protect():
     original_file, protected_file = token+"_original.enc", token+"_protected.enc"
     (VAULT/original_file).write_bytes(ob); (VAULT/protected_file).write_bytes(pb)
     with connect() as c:
-        c.execute("""INSERT INTO assets VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+               c.execute("""INSERT INTO assets VALUES(?,?,?,?,?,?,?,?,?,?,?,?)""",
           (token, filename, ext, f.mimetype or "application/octet-stream", oh, ph,
            original_file, protected_file, base64.b64encode(on).decode(),
            base64.b64encode(pn).decode(), base64.b64encode(signature).decode(), utcnow()))
