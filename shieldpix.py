@@ -291,7 +291,7 @@ def compare():
         out = io.BytesIO(); diff.save(out, format="PNG")
         report_name = token+"_diff.png"; (REPORTS/report_name).write_bytes(out.getvalue())
         return jsonify(mean_pixel_difference=round(mean, 3), dimensions=f"{im1.width} × {im1.height}",
-                       report_url="/api/report/"+token, note="Resizing is applied for visual comparison. This is an approximate visual aid, not proof of tampering.")
+                       report_url="/api/vault/report/"+token, note="Resizing is applied for visual comparison. This is an approximate visual aid, not proof of tampering.")
     except Exception as e:
         return jsonify(error="Could not compare these images: "+str(e)[:160]), 400
 
