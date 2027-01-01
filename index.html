@@ -10,6 +10,45 @@
 <main>
   <h1>OpenShield</h1>
    <p>Adds a faint pixel pattern to your photo.</p>
+    <section id="vault">
+    <h2>ShieldPix evidence vault</h2>
+    <p>Keeps an encrypted, signed record of your photo. It does not stop AI editing.</p>
+
+    <h2>1. Protect a file</h2>
+    <form id="protectForm" class="row">
+      <input type="file" name="file" id="protectFile" required>
+      <button>Protect &amp; sign</button>
+    </form>
+    <div class="result" id="protectResult" hidden></div>
+
+    <h2>2. Verify a file</h2>
+    <form id="verifyForm" class="row">
+      <input type="text" name="token" id="verifyToken" placeholder="Protection token" required>
+      <input type="file" name="file" id="verifyFile" required>
+      <button>Verify file</button>
+    </form>
+    <div class="result" id="verifyResult" hidden></div>
+
+    <h2>3. Download from vault</h2>
+    <div class="row">
+      <input type="text" id="downloadToken" placeholder="Protection token">
+      <button type="button" id="originalBtn">Download original</button>
+      <button type="button" id="protectedBtn">Download protected copy</button>
+    </div>
+    <div class="result" id="downloadResult" hidden></div>
+
+    <h2>4. Compare two images</h2>
+    <form id="compareForm" class="row">
+      <input type="text" name="token" id="compareToken" placeholder="Protection token" required>
+      <input type="file" name="file" id="compareFile" accept="image/*" required>
+      <button>Run comparison</button>
+    </form>
+    <div class="result" id="compareResult" hidden></div>
+
+    <h2>5. Recent activity</h2>
+    <div class="row"><button type="button" id="auditBtn">Refresh log</button></div>
+    <div class="result" id="auditResult" hidden></div>
+  </section>
 
   <label class="drop">Choose an image
     <input type="file" id="file" accept="image/png,image/jpeg,image/webp">
