@@ -314,9 +314,4 @@ def audit():
 def public_key():
     return jsonify(public_key=PUBLIC_KEY.read_text())
 
-@app.errorhandler(413)
-def too_large(_): return jsonify(error="Maximum file size is 15 MB."), 413
-
 init()
-if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000, debug=False)
