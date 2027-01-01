@@ -269,8 +269,7 @@ def download(token, kind):
     mime = "image/png" if kind == "protected" and a["ext"] in IMAGE_EXTS else a["mime"]
     return send_file(io.BytesIO(raw), mimetype=mime, as_attachment=True, download_name=name)
 
-@app.post("/api/compare")
-@login_required
+@bp.post("/compare")
 def compare():
     token = (request.form.get("token") or "").strip()
     if "file" not in request.files: return jsonify(error="Choose a candidate image."), 400
