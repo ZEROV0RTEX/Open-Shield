@@ -23,7 +23,7 @@ def load(file):
 def index():
     return send_from_directory(app.root_path, "index.html")
 
-@app.get("/<any('sample3.css', 'script.js'):name>")
+@app.get("/<any('sample3.css', 'script.js', 'vault.js'):name>")
 def asset(name):
     return send_from_directory(app.root_path, name)
 @app.get("/api/health")
