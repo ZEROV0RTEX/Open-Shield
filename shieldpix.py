@@ -295,22 +295,19 @@ def compare():
     except Exception as e:
         return jsonify(error="Could not compare these images: "+str(e)[:160]), 400
 
-@app.get("/api/report/<token>")
-@login_required
+@bp.get("/report/<token>")
 def report(token):
     p = REPORTS/(token+"_diff.png")
     if not p.exists(): return jsonify(error="No comparison report found."), 404
     return send_file(p, mimetype="image/png", as_attachment=True, download_name="shieldpix_difference.png")
 
-@app.get("/api/audit")
-@login_required
+@bp.get("/audit")
 def audit():
     with connect() as c:
         rows = c.execute("SELECT token,event,detail,created_at FROM events ORDER BY id DESC LIMIT 80").fetchall()
     return jsonify(events=[dict(r) for r in rows])
 
-@app.get("/api/public-key")
-@login_required
+@bp.get("/public-key")
 def public_key():
     return jsonify(public_key=PUBLIC_KEY.read_text())
 
