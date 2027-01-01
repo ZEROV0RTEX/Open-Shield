@@ -75,4 +75,4 @@ def verify():
     return jsonify(verdict="unknown", message="No ZeroVortex proof found. This does not prove the image is fake, only that it is not one of ours.")
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)
