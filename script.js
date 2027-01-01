@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-const buttons = ['go', 'tbtn', 'ubtn', 'wbtn'].map($);
+const buttons = ['tbtn', 'ubtn', 'wbtn', 'cbtn'].map($);
 let file, canvas;
 
 const say = t => $('msg').textContent = t;
