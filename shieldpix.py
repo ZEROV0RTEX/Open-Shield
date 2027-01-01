@@ -21,11 +21,7 @@ MAX_BYTES = 15 * 1024 * 1024
 ALLOWED = {"png", "jpg", "jpeg", "webp", "bmp", "gif", "pdf"}
 IMAGE_EXTS = {"png", "jpg", "jpeg", "webp", "bmp", "gif"}
 
-app = Flask(__name__)
-app.secret_key = os.environ.get("SHIELDPIX_SESSION_SECRET") or secrets.token_hex(32)
-app.config.update(MAX_CONTENT_LENGTH=MAX_BYTES, SESSION_COOKIE_HTTPONLY=True,
-                  SESSION_COOKIE_SAMESITE="Lax", SESSION_COOKIE_SECURE=False)
-
+bp = Blueprint("vault", __name__, url_prefix="/api/vault")
 def utcnow(): return datetime.now(timezone.utc).isoformat()
 def sha(data): return hashlib.sha256(data).hexdigest()
 def connect():
