@@ -34,7 +34,7 @@ $('file').onchange = async () => {
     enable(true); say('');
   } catch { enable(false); say('Choose a PNG, JPG or WEBP image.'); }
 };
-$('str').oninput = () => $('val').textContent = $('str').value;
+
 $('trim').oninput = () => $('tval').textContent = $('trim').value;
 
 // Apply shield
