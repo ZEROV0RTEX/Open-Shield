@@ -16,7 +16,7 @@ function show(c, url = c.toDataURL('image/png')) {
   canvas = c;
   const i = new Image(); i.src = url; i.style.maxWidth = '100%';
   $('after').replaceChildren(i);
-  Object.assign($('dl'), { href: url, download: 'openshield.png', hidden: false });
+  Object.assign($('dl'), { href: url, download: 'pixproof.png', hidden: false });
   $('after').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
