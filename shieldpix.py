@@ -195,8 +195,10 @@ def verify():
     status = "authentic" if ok else "changed"
     log(token, "VERIFY_MATCH" if ok else "VERIFY_CHANGED",
         "Exact protected/original byte match." if ok else "Hash mismatch or signature validation failed.")
-    return jsonify(status=status, message=("Exact match with a registered original/protected file."
-       if ok else "File differs from the registered original and protected output."),
+        message = ("Exact match with a registered original/protected file." if ok else
+               "This carries your hidden mark, but the file was modified." if marked else
+               "No match found for this record.")
+    return jsonify(status=status, message=message,
        signature_valid=signature_ok, original_match=original_match,
        protected_match=protected_match, uploaded_sha256=candidate_hash,
        original_sha256=asset["original_hash"], protected_sha256=asset["protected_hash"])
