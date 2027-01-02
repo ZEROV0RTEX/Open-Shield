@@ -192,7 +192,14 @@ def verify():
     original_match = hmac.compare_digest(candidate_hash, asset["original_hash"])
     protected_match = hmac.compare_digest(candidate_hash, asset["protected_hash"])
     ok = signature_ok and (original_match or protected_match)
-    status = "authentic" if ok else "changed"
+        marked = False
+    if not ok and signature_ok:
+        try:
+            found, _ = hidden.extract(Image.open(io.BytesIO(candidate)))
+            marked = bin(found ^ mark_id(token)).count("1") <= 2
+        except Exception:
+            pass
+    status = "authentic" if ok else "modified" if marked else "changed"
     log(token, "VERIFY_MATCH" if ok else "VERIFY_CHANGED",
         "Exact protected/original byte match." if ok else "Hash mismatch or signature validation failed.")
         message = ("Exact match with a registered original/protected file." if ok else
