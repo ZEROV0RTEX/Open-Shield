@@ -153,7 +153,7 @@ def protect():
         try:
             protected = visible_watermark(original, token)
             protected = invisible_marker(protected, token)
-            watermark = "visible token label + fragile LSB demo marker"
+                        watermark = "visible label + hidden watermark"
         except (UnidentifiedImageError, OSError):
             return jsonify(error="The selected image could not be decoded."), 400
 
