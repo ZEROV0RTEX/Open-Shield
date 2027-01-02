@@ -119,5 +119,17 @@ $('cbtn').onclick = async () => {
 };
 if ($('abtn')) $('abtn').onclick = () => check('/api/analyze');
 
-
+// AI detection
+$('aibtn').onclick = async () => {
+  if (!file) return $('aiout').textContent = 'Choose a photo first.';
+  const data = new FormData();
+  data.append('photo', file);
+  $('aiout').textContent = 'Checking...';
+  try {
+    const res = await fetch('/api/aicheck', { method: 'POST', body: data });
+    const out = await res.json();
+    $('aiout').textContent = out.error ||
+      `Likely AI: ${out.ai}%. Likely not AI: ${out.real}%.`;
+  } catch { $('aiout').textContent = 'Could not reach the server.'; }
+};
 $('reset').onclick = () => location.reload();
