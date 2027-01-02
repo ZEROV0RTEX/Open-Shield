@@ -152,7 +152,7 @@ def protect():
     if ext in IMAGE_EXTS:
         try:
             protected = visible_watermark(original, token)
-            protected = invisible_marker(protected, token)
+                        protected = hidden_mark(protected, token)
                         watermark = "visible label + hidden watermark"
         except (UnidentifiedImageError, OSError):
             return jsonify(error="The selected image could not be decoded."), 400
