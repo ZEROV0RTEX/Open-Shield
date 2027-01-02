@@ -1,7 +1,6 @@
 # PixProof
 **Your photo, your proof.** PixProof keeps a signed, encrypted record of your original pictures, lets you check whether a file has changed, and includes handy photo editing tools and an AI detection estimate. Built by Team Zero Vortex.
-# PixProof
-Protect, prove and check your photos.
+
 
 ## Features
 - Evidence vault: encrypted, signed copies of your photos, with verify and compare
